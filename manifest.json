@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-23",
+  "sources": [
+    {
+      "id": "qqmusic",
+      "name": "QQ 音乐 (QRC 逐字)",
+      "version": "1.0.0",
+      "url": "source_qqmusic.js",
+      "sha256": "fd6c517ad11df6a89fb496dd674fd53b8ca4e227e8369cb2f1a2420587cc19a9"
+    },
+    {
+      "id": "netease",
+      "name": "网易云音乐 (YRC 逐字)",
+      "version": "1.0.0",
+      "url": "source_netease.js",
+      "sha256": "4da8d770777911cf89c7e00ac367500116ed351d2a18f8be9e24b7f51e6964f2"
+    },
+    {
+      "id": "kugou",
+      "name": "酷狗音乐 (KRC 逐字)",
+      "version": "1.0.0",
+      "url": "source_kugou.js",
+      "sha256": "b2ebf359867e8ed4972325bf7b0d751ab63be99a0239f0c8f2601fca2012adce"
+    },
+    {
+      "id": "lrclib",
+      "name": "Lrclib (公共 LRC)",
+      "version": "1.0.0",
+      "url": "source_lrclib.js",
+      "sha256": "95caf17e63163a800de8f5b1cc0881d85ddeaabd3606afb596034e60205141b8"
+    }
+  ]
+}
