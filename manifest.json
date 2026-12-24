@@ -1,34 +1,104 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "updatedAt": "2026-12-24",
   "sources": [
     {
       "id": "qqmusic",
-      "name": "QQ 音乐 (QRC 逐字)",
-      "version": "1.0.1",
+      "name": "QQ 音乐",
+      "version": "2.0.0",
       "url": "source_qqmusic.js",
-      "sha256": "7b38b8e57b9f7b2b4c9913d0c02cb4aa3b305cd52972e6c9142509bbee9aaba6"
+      "sha256": "e7b3de68ecf359d36757395efa65ae756e0fd7da1309825cb0d01357fbf1fd34"
     },
     {
       "id": "netease",
-      "name": "网易云音乐 (YRC 逐字)",
-      "version": "1.0.1",
+      "name": "网易云音乐",
+      "version": "2.0.0",
       "url": "source_netease.js",
-      "sha256": "277793fca820150008056ab6492d5e27177e350ba16d06fc77abd562c43f01d9"
+      "sha256": "d90da952278c23234b29660f3908b562a0362d996ddf71885a0cd1645c11bcd7"
     },
     {
       "id": "kugou",
-      "name": "酷狗音乐 (KRC 逐字)",
-      "version": "1.0.1",
+      "name": "酷狗音乐",
+      "version": "2.0.0",
       "url": "source_kugou.js",
-      "sha256": "1ae4268bb26582a0a0d85ebe1d49d411c962661538e38b51b2a10219bbf2638a"
+      "sha256": "5e2e891065b17306ac13055ab2172bdf2e27b6bcef16ae75931065fd3a12692b"
+    },
+    {
+      "id": "kuwo",
+      "name": "酷我音乐",
+      "version": "2.0.0",
+      "url": "source_kuwo.js",
+      "sha256": "a84e4d7fe0ef489b93467873f969ec7ea3da2a0a858c874eac258b36e06a3edd"
+    },
+    {
+      "id": "soda",
+      "name": "汽水音乐",
+      "version": "2.0.0",
+      "url": "source_soda.js",
+      "sha256": "79c183b8abb2af328237e109af330f0fd937081e91bfde137685691ca87a4a14"
+    },
+    {
+      "id": "amll",
+      "name": "AMLL",
+      "version": "2.0.0",
+      "url": "source_amll.js",
+      "sha256": "12800a9ddef191ee2b482b548b465d23b84e3e9e1673c6e136f725b7e0062e7f"
+    },
+    {
+      "id": "lrcred",
+      "name": "lrc.red",
+      "version": "2.0.0",
+      "url": "source_lrcred.js",
+      "sha256": "fe2db01a275a09416a0e87d62763fbc08a2dc22396ee43a2bbd083bdfc754981"
+    },
+    {
+      "id": "lrcshare",
+      "name": "LrcShare",
+      "version": "2.0.0",
+      "url": "source_lrcshare.js",
+      "sha256": "02de6f6efe8c14ea7173a5a44c42ea48f96f3d5b12620d2ba322f684dac5f94b"
+    },
+    {
+      "id": "unison",
+      "name": "Unison",
+      "version": "2.0.0",
+      "url": "source_unison.js",
+      "sha256": "4a7c10f183993e9307228c04e05f3efe242fe367e6b699480bd9d1a0b896fbae"
+    },
+    {
+      "id": "lunabeat",
+      "name": "LunaBeat",
+      "version": "2.0.0",
+      "url": "source_lunabeat.js",
+      "sha256": "fac7ccc2e9ffb71a12304a53e3849b2ca1cc5188d13cb0f580512e8c2c7577fa"
+    },
+    {
+      "id": "simpmusic",
+      "name": "SimpMusic",
+      "version": "2.0.0",
+      "url": "source_simpmusic.js",
+      "sha256": "81fadd28f9eb8ff749af4f7f8376ba17733d9ddab0f12c1fbc26d1008efb9a13"
+    },
+    {
+      "id": "musixmatch",
+      "name": "Musixmatch",
+      "version": "2.0.0",
+      "url": "source_musixmatch.js",
+      "sha256": "3275599336722dc9f6876c36665329575f5a226e658bbb3d80101b2f7575cef9"
     },
     {
       "id": "lrclib",
-      "name": "Lrclib (公共 LRC)",
-      "version": "1.0.1",
+      "name": "LRCLIB",
+      "version": "2.0.0",
       "url": "source_lrclib.js",
-      "sha256": "bc50eec7b59607692eae98ac9c34417b9c032a3dcb67acd7e8b947a3392cd6f1"
+      "sha256": "f22882f50c18be853e1041302634e8decfe2e573344cb0418424106cdaf4519e"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "version": "2.0.0",
+      "url": "source_spotify.js",
+      "sha256": "47270f4f29237d6af7d8722df1904bb46bffd764dd2d8f6de5dd42d7a2358363"
     }
   ]
 }
