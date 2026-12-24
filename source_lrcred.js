@@ -9,7 +9,7 @@
   LrcSource.register({
     id: "lrcred",
     name: "lrc.red",
-    version: "2.0.0",
+    version: "2.0.1",
     search: function (req) {
       var kw = (req && req.keyword) ? String(req.keyword).trim() : "";
       var limit = (req && req.limit) ? Number(req.limit) : 15;

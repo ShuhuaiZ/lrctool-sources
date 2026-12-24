@@ -1,11 +1,29 @@
 /**
- * 逐字词匠 内置音源：酷我音乐（v2.0.0，移植自 LDDC KwApi）
+ * 逐字词匠 内置音源：酷我音乐（v2.0.1，修复原始字节 Base64 编码）
  * 特性：支持 newlyric 加密逐字歌词（XOR + zlib + GB18030 原生解密 + [kuwo:xxx] 八进制字时间换算）+ 移动端 LRC 兜底
  */
 (function () {
   var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
   var KEY = [121, 101, 101, 108, 105, 111, 110]; // "yeelion"
   var COVER_BASE = "https://img1.kuwo.cn/star/albumcover/";
+  var B64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+
+  function bytesToBase64(bytes) {
+    var out = "";
+    for (var i = 0; i < bytes.length; i += 3) {
+      var b0 = bytes[i] & 0xFF;
+      var has1 = (i + 1) < bytes.length;
+      var has2 = (i + 2) < bytes.length;
+      var b1 = has1 ? (bytes[i + 1] & 0xFF) : 0;
+      var b2 = has2 ? (bytes[i + 2] & 0xFF) : 0;
+      var triple = (b0 << 16) | (b1 << 8) | b2;
+      out += B64_CHARS.charAt((triple >>> 18) & 63);
+      out += B64_CHARS.charAt((triple >>> 12) & 63);
+      out += has1 ? B64_CHARS.charAt((triple >>> 6) & 63) : "=";
+      out += has2 ? B64_CHARS.charAt(triple & 63) : "=";
+    }
+    return out;
+  }
 
   function parseJsonRelaxed(text) {
     var raw = String(text || "").trim();
@@ -26,11 +44,11 @@
 
   function buildLyricParams(musicId) {
     var plain = "user=12345,web,web,web&requester=localhost&req=1&rid=MUSIC_" + musicId + "&lrcx=1";
-    var out = "";
+    var xored = [];
     for (var i = 0; i < plain.length; i++) {
-      out += String.fromCharCode((plain.charCodeAt(i) & 0xFF) ^ KEY[i % KEY.length]);
+      xored.push((plain.charCodeAt(i) & 0xFF) ^ KEY[i % KEY.length]);
     }
-    return LrcCrypto.b64Encode(out);
+    return bytesToBase64(xored);
   }
 
   function parseKuwoScale(text) {
@@ -108,7 +126,7 @@
   LrcSource.register({
     id: "kuwo",
     name: "酷我音乐",
-    version: "2.0.0",
+    version: "2.0.1",
     search: function (req) {
       var kw = (req && req.keyword) ? String(req.keyword).trim() : "";
       var limit = (req && req.limit) ? Number(req.limit) : 15;
@@ -143,13 +161,19 @@
       var rid = String(extra.rid || req.id || "").replace(/[^0-9]/g, "");
       if (!rid) return { format: "lrc", lyric: "", trans: "", roma: "" };
 
-      try {
-        var url = "https://newlyric.kuwo.cn/newlyric.lrc?" + encodeURIComponent(buildLyricParams(rid));
-        var b64 = LrcNet.postBase64(url, "", {
-          "User-Agent": UA,
-          "Referer": "https://www.kuwo.cn/",
-          "Content-Type": "application/x-www-form-urlencoded"
-        });
+      var url = "https://newlyric.kuwo.cn/newlyric.lrc?" + encodeURIComponent(buildLyricParams(rid));
+      var headers = {
+        "User-Agent": UA,
+        "Referer": "https://www.kuwo.cn/",
+        "Accept": "*/*",
+        "Content-Type": "application/x-www-form-urlencoded"
+      };
+      var b64 = "";
+      try { b64 = LrcNet.postBase64(url, "", headers); } catch (e) {}
+      if (!b64) {
+        try { b64 = LrcNet.getBase64(url, headers); } catch (e1) {}
+      }
+      if (b64) {
         var decoded = LrcCrypto.decryptKuwoBase64(b64);
         if (decoded) {
           var parsed = parseKuwoLrc(decoded);
@@ -157,13 +181,13 @@
             return { format: "structured", lyric: JSON.stringify(parsed), trans: "", roma: "" };
           }
         }
-      } catch (e) {}
+      }
 
-      // 移动端兜底
+      // 移动端逐行接口兜底
       try {
         var mUrl = "https://m.kuwo.cn/newh5/singles/songinfoandlrc?musicId=" + encodeURIComponent(rid);
-        var mRaw = LrcNet.get(mUrl, { "User-Agent": UA, "Referer": "https://m.kuwo.cn/" });
-        var mObj = JSON.parse(mRaw);
+        var mRaw = LrcNet.get(mUrl, { "User-Agent": UA, "Accept": "application/json" });
+        var mObj = parseJsonRelaxed(mRaw);
         var list = (mObj && mObj.data && Array.isArray(mObj.data.lrclist)) ? mObj.data.lrclist : [];
         var orig = [];
         for (var i = 0; i < list.length; i++) {

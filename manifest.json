@@ -1,104 +1,111 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 1,
   "updatedAt": "2026-12-24",
+  "notes": "v2.0.1: 移除声破天；酷狗升级官方签名 complexsearch 接口；酷我修复逐字歌词原始字节流 Base64 编码；适配 15s 网络超时",
   "sources": [
     {
       "id": "qqmusic",
-      "name": "QQ 音乐",
-      "version": "2.0.0",
-      "url": "source_qqmusic.js",
-      "sha256": "e7b3de68ecf359d36757395efa65ae756e0fd7da1309825cb0d01357fbf1fd34"
+      "name": "QQ音乐",
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_qqmusic.js",
+      "sha256": "54fab27ad5fa743da9765a4d065772225fca10601ca78296506a561a15f4e3f9",
+      "description": "腾讯 QQ 音乐 QRC 逐字歌词、翻译与罗马音"
     },
     {
       "id": "netease",
       "name": "网易云音乐",
-      "version": "2.0.0",
-      "url": "source_netease.js",
-      "sha256": "d90da952278c23234b29660f3908b562a0362d996ddf71885a0cd1645c11bcd7"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_netease.js",
+      "sha256": "e5b14930f86294dd699be25faff8fe0934c1af76b10c1a0ae88283c6dde46761",
+      "description": "网易云音乐 YRC 逐字歌词与翻译"
     },
     {
       "id": "kugou",
       "name": "酷狗音乐",
-      "version": "2.0.0",
-      "url": "source_kugou.js",
-      "sha256": "5e2e891065b17306ac13055ab2172bdf2e27b6bcef16ae75931065fd3a12692b"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_kugou.js",
+      "sha256": "18764173747f2e1248cf2d8c825f4186117918ca85d5a264cd5dda2ed60af84d",
+      "description": "酷狗官方签名搜索 + KRC 逐字歌词"
     },
     {
       "id": "kuwo",
       "name": "酷我音乐",
-      "version": "2.0.0",
-      "url": "source_kuwo.js",
-      "sha256": "a84e4d7fe0ef489b93467873f969ec7ea3da2a0a858c874eac258b36e06a3edd"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_kuwo.js",
+      "sha256": "d5c9950b86ab5cb76dbcd97cedd76be6f46399d42700dd4e2f9f371a33729737",
+      "description": "酷我原生字节流解密 + 逐字/逐行歌词"
     },
     {
       "id": "soda",
       "name": "汽水音乐",
-      "version": "2.0.0",
-      "url": "source_soda.js",
-      "sha256": "79c183b8abb2af328237e109af330f0fd937081e91bfde137685691ca87a4a14"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_soda.js",
+      "sha256": "a8962f2fd82b4a5adc6bfb0d175d106c83536ee949ea328d22a3fff423e33d63",
+      "description": "汽水音乐搜索与逐字歌词"
     },
     {
       "id": "amll",
       "name": "AMLL",
-      "version": "2.0.0",
-      "url": "source_amll.js",
-      "sha256": "12800a9ddef191ee2b482b548b465d23b84e3e9e1673c6e136f725b7e0062e7f"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_amll.js",
+      "sha256": "1fe3abf7b6d40e9d7640e3fc60f9990bd3660d32ca6ffb9348c586f35b0d32a6",
+      "description": "AMLL TTML 逐字歌词库"
     },
     {
       "id": "lrcred",
       "name": "lrc.red",
-      "version": "2.0.0",
-      "url": "source_lrcred.js",
-      "sha256": "fe2db01a275a09416a0e87d62763fbc08a2dc22396ee43a2bbd083bdfc754981"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_lrcred.js",
+      "sha256": "a5b50bce7a6d4fbab0c54ec86a3920f196d655a2b9ab8b9cac81828cc072bd70",
+      "description": "lrc.red TTML 与结构化歌词"
     },
     {
       "id": "lrcshare",
       "name": "LrcShare",
-      "version": "2.0.0",
-      "url": "source_lrcshare.js",
-      "sha256": "02de6f6efe8c14ea7173a5a44c42ea48f96f3d5b12620d2ba322f684dac5f94b"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_lrcshare.js",
+      "sha256": "57c62230d8bf3f7d8a2bf0b63820fc0ffa3ab24b0d1ad2e1d29dd9eb97c86819",
+      "description": "LrcShare 社区多语言歌词库"
     },
     {
       "id": "unison",
       "name": "Unison",
-      "version": "2.0.0",
-      "url": "source_unison.js",
-      "sha256": "4a7c10f183993e9307228c04e05f3efe242fe367e6b699480bd9d1a0b896fbae"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_unison.js",
+      "sha256": "39667f634472d00f66e29e72e571db3b36bf0bd05f6d2c31b9bae2a2503fac5c",
+      "description": "Unison 社区 TTML 逐字歌词"
     },
     {
       "id": "lunabeat",
       "name": "LunaBeat",
-      "version": "2.0.0",
-      "url": "source_lunabeat.js",
-      "sha256": "fac7ccc2e9ffb71a12304a53e3849b2ca1cc5188d13cb0f580512e8c2c7577fa"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_lunabeat.js",
+      "sha256": "ef7ff4d355e6ac39b5244f793b35e81e0c5073be0a9ae5a96f301b983a69e9ca",
+      "description": "LunaBeat TTML-Hub 逐字歌词"
     },
     {
       "id": "simpmusic",
       "name": "SimpMusic",
-      "version": "2.0.0",
-      "url": "source_simpmusic.js",
-      "sha256": "81fadd28f9eb8ff749af4f7f8376ba17733d9ddab0f12c1fbc26d1008efb9a13"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_simpmusic.js",
+      "sha256": "b91fc278d1d4a325fd754c1009783f0b251e4652b6628a2367c4600222fb0a21",
+      "description": "SimpMusic 歌词 API"
     },
     {
       "id": "musixmatch",
       "name": "Musixmatch",
-      "version": "2.0.0",
-      "url": "source_musixmatch.js",
-      "sha256": "3275599336722dc9f6876c36665329575f5a226e658bbb3d80101b2f7575cef9"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_musixmatch.js",
+      "sha256": "5462188d79d68f77f544bfacdf308c55de2ad9a35488a5ce681bc6f0110336bb",
+      "description": "Musixmatch 国际歌词库"
     },
     {
       "id": "lrclib",
       "name": "LRCLIB",
-      "version": "2.0.0",
-      "url": "source_lrclib.js",
-      "sha256": "f22882f50c18be853e1041302634e8decfe2e573344cb0418424106cdaf4519e"
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "version": "2.0.0",
-      "url": "source_spotify.js",
-      "sha256": "47270f4f29237d6af7d8722df1904bb46bffd764dd2d8f6de5dd42d7a2358363"
+      "version": "2.0.1",
+      "url": "https://raw.githubusercontent.com/ShuhuaiZ/lrctool-sources/main/source_lrclib.js",
+      "sha256": "b75c647d8741d3414197f4ae4c056dff35087098da79fe1d94f11933ddc96350",
+      "description": "LRCLIB 开源同步歌词库"
     }
   ]
 }
